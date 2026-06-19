@@ -5,9 +5,9 @@ import { PARTNERS } from '@/lib/data';
 import PartnerCard from '@/components/PartnerCard';
 import FilterBar from '@/components/FilterBar';
 import TabBar from '@/components/TabBar';
-import type { Partner } from '@/lib/types';
+import type { Partner, Filters } from '@/lib/types';
 
-function matchesFilter(p: Partner, filters: ReturnType<typeof useBelayStore>['filters']): boolean {
+function matchesFilter(p: Partner, filters: Filters): boolean {
   if (filters.city !== 'all' && p.city !== filters.city) return false;
   if (filters.level !== 'all') {
     const l = filters.level;
